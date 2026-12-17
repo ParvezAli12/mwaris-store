@@ -3,7 +3,7 @@ import Link from "next/link";
 import HeroBackground from "./hero/HeroBackground";
 import HeroStage from "./hero/HeroStage";
 import MwLogo from "./hero/MwLogo";
-import { heroAsset } from "@/lib/heroAssets";
+import { heroAsset, publicAsset } from "@/lib/heroAssets";
 import {
   CartIcon,
   ChevronRightIcon,
@@ -21,7 +21,7 @@ const categories = [
 ];
 
 export default function Hero() {
-  const logo = heroAsset("logo.png");
+  const logo = publicAsset("logo.png") ?? heroAsset("logo.png");
 
   return (
     <section className="relative isolate overflow-hidden bg-[#0A0A0B] text-white">

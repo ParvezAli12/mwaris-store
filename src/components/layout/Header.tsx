@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
@@ -17,7 +18,7 @@ const links = [
 const iconBtn =
   "grid h-9 w-9 place-items-center rounded-full text-chrome-fg hover:bg-white/10";
 
-export default function Header() {
+export default function Header({ logoSrc }: { logoSrc?: string | null }) {
   const pathname = usePathname();
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -26,12 +27,26 @@ export default function Header() {
     <header className="sticky top-0 z-40 border-b border-chrome-line bg-chrome text-chrome-fg">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
         <Link href="/" className="flex items-center gap-3" aria-label="M. Waris Communication home">
-          <span className="font-display text-2xl font-extrabold italic text-brand">MW</span>
-          <span className="hidden h-7 w-px bg-chrome-line sm:block" />
-          <span className="font-display leading-tight">
-            <span className="block text-sm font-bold">M. Waris</span>
-            <span className="block text-xs font-semibold text-brand">Communication</span>
-          </span>
+          {logoSrc ? (
+            <Image
+              src={logoSrc}
+              alt=""
+              width={240}
+              height={140}
+              priority
+              unoptimized={process.env.NODE_ENV === "development"}
+              className="h-12 w-auto"
+            />
+          ) : (
+            <>
+              <span className="font-display text-2xl font-extrabold italic text-brand">MW</span>
+              <span className="hidden h-7 w-px bg-chrome-line sm:block" />
+              <span className="font-display leading-tight">
+                <span className="block text-sm font-bold">M. Waris</span>
+                <span className="block text-xs font-semibold text-brand">Communication</span>
+              </span>
+            </>
+          )}
         </Link>
 
         <nav className="hidden items-center gap-7 text-sm md:flex" aria-label="Main">
