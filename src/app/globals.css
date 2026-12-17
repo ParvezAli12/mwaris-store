@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Hybrid theme: header, hero and footer ("chrome") stay dark in both modes.
+   Everything else switches between light and dark. */
+:root {
+  --bg: #F4F5F7;
+  --surface: #FFFFFF;
+  --line: #E3E6EB;
+  --fg: #1F2937;
+  --muted: #5B6676;
+  --brand: #F97316;
+  --brand-ink: #C2410C; /* orange used as text on light backgrounds */
+  --on-brand: #111111;  /* text on orange buttons */
+  --chrome: #121316;
+  --chrome-fg: #E8ECF3;
+  --chrome-muted: #A7AEBB;
+  --chrome-line: #262A31;
+}
+
+.dark {
+  --bg: #121316;
+  --surface: #1B1D22;
+  --line: #2A2D34;
+  --fg: #E8EAEE;
+  --muted: #9AA1AD;
+  --brand: #FF8A2B;
+  --brand-ink: #FF8A2B;
+  --chrome: #0D0E10;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-on-brand: var(--on-brand);
+  --color-chrome: var(--chrome);
+  --color-chrome-fg: var(--chrome-fg);
+  --color-chrome-muted: var(--chrome-muted);
+  --color-chrome-line: var(--chrome-line);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-jakarta), system-ui, sans-serif;
+  --font-script: var(--font-yellowtail), cursive;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Motion */
+@theme {
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 5s ease-in-out infinite;
+  --animate-stripe-in: stripe-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-page-in: page-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+
+  @keyframes fade-up {
+    from { opacity: 0; translate: 0 24px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -12px; }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.55; scale: 1; }
+    50% { opacity: 1; scale: 1.12; }
+  }
+  @keyframes stripe-in {
+    from { opacity: 0; translate: 140px 0; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes page-in {
+    from { opacity: 0; translate: 0 18px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+}
+
+/* Scroll reveal: progressive enhancement, content stays visible where unsupported */
+@keyframes reveal-up {
+  from { opacity: 0; translate: 0 32px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal-up linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+/* Theme switch: circular reveal (animated from the toggle button in ThemeToggle) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+body { transition: background-color 0.4s ease, color 0.4s ease; }
+
+/* Reduced motion: stop looping and moving effects, keep gentle fades */
+@keyframes fade-in-only {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-float, .animate-pulse-glow, .animate-marquee { animation: none !important; }
+  .animate-fade-up, .animate-stripe-in, .animate-page-in, .reveal {
+    animation-name: fade-in-only !important;
+  }
+}

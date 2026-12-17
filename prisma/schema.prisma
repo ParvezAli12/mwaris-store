@@ -1,0 +1,12 @@
+// Database schema for M. Waris Communication.
+// Tables (categories, products, variants, orders, users, coupons, banners...)
+// get added in Phase 3 (Backend & database).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
